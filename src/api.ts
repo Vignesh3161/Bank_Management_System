@@ -35,7 +35,9 @@ import type {
   VerifyResult,
 } from './types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? '/api/v1'
+// Always use same-origin /api/v1. Vite (and nginx) proxy /api to the backend,
+// so the browser avoids cross-origin/CORS and cookie issues.
+const API_URL = '/api/v1'
 
 let accessToken: string | null = null
 let refreshPromise: Promise<string | null> | null = null
