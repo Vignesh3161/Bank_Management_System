@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  --canvas: #faf8f5;
+  --surface: #ffffff;
+  --surface-2: #f3efe8;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+
+  --ink: #16171d;
+  --ink-2: #41434d;
+  --muted: #6c6f7c;
+  --line: #e4ded3;
+
+  /* Architectural Terracotta & Steel Cobalt (Light Only) */
+  --brand: #d94826;
+  --brand-hover: #bd391a;
+  --brand-ink: #ffffff;
+  --brand-text: #b83718;
+  --brand-soft: #ffefe9;
+
+  --accent-indigo: #1e293b;
+  --accent-indigo-soft: #e2e8f0;
+
+  --accent-cyan: #0369a1;
+  --accent-cyan-soft: #e0f2fe;
+
+  --accent-rose: #c2410c;
+  --accent-rose-soft: #ffedd5;
+
+  --accent-coral: #dc2626;
+  --accent-coral-soft: #fee2e2;
+
+  --accent-amber: #b45309;
+  --accent-amber-soft: #fef3c7;
+
+  --accent-blue: #0369a1;
+  --accent-blue-soft: #e0f2fe;
+
+  --shadow-soft: 0 1px 2px rgba(22, 23, 29, 0.04);
+  --shadow-card:
+    0 12px 30px -14px rgba(217, 72, 38, 0.14),
+    0 4px 12px -6px rgba(22, 23, 29, 0.06);
+  --shadow-float: 0 24px 60px -15px rgba(22, 23, 29, 0.18);
+
+  accent-color: #d94826;
+  scrollbar-color: #d5cfc3 transparent;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(217, 72, 38, 0.07) 0, transparent 40%),
+      radial-gradient(circle at 52% 0%, rgba(3, 105, 161, 0.07) 0, transparent 36%),
+      radial-gradient(circle at 92% 8%, rgba(217, 119, 6, 0.06) 0, transparent 36%);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid #d94826;
+    outline-offset: 2px;
+  }
+}
+
+.brand-pattern-card {
+  background-color: #16171d;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(217, 72, 38, 0.38) 0, transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(3, 105, 161, 0.28) 0, transparent 42%),
+    radial-gradient(circle at 52% 100%, rgba(217, 119, 6, 0.22) 0, transparent 45%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+.brand-mesh-soft {
+  background-color: #fffdfb;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(217, 72, 38, 0.09) 0, transparent 52%),
+    radial-gradient(circle at 0% 100%, rgba(3, 105, 161, 0.08) 0, transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(217, 119, 6, 0.05) 0, transparent 40%);
+}
+
+.prism-gradient-bar {
+  background-image: linear-gradient(90deg, #d94826 0%, #d97706 38%, #0369a1 72%, #1e293b 100%);
+}
+
+.prism-surface {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf7 55%, #f4f9fc 100%);
+}
+
+@media (forced-colors: active) {
+  .brand-pattern-card,
+  .brand-mesh-soft,
+  .prism-surface {
+    border: 1px solid CanvasText;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Native <dialog> modal & drawer support */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(19, 16, 34, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+dialog.modal-panel {
+  margin: auto;
+  width: min(calc(100vw - 2rem), 34rem);
+  max-height: calc(100dvh - 2rem);
+  border-radius: 1.25rem;
+  padding: 0;
+  overflow: hidden;
+  animation: modal-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+dialog.drawer-panel {
+  margin: 0 0 0 auto;
+  width: min(100vw, 32rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 1.25rem 0 0 1.25rem;
+  border-right: 0;
+  padding: 0;
+  overflow: hidden;
+  animation: drawer-slide 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+dialog.drawer-left {
+  margin: 0 auto 0 0;
+  width: min(85vw, 19rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0 1.25rem 1.25rem 0;
+  border-left: 0;
+  padding: 0;
+  overflow: hidden;
+  animation: drawer-slide-left 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive accessible data tables */
+.table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.dbi-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dbi-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--accent-coral);
+}
+
+/* Hide browser-default search cancel icon where custom clear buttons are provided */
+.dbi-search-input::-webkit-search-cancel-button,
+.dbi-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Branded customizable <select> (progressive enhancement with native fallback) */
+@supports (appearance: base-select) {
+  .dbi-select,
+  .dbi-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .dbi-select {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .dbi-select::picker-icon {
+    display: none;
+  }
+
+  .dbi-select::picker(select) {
+    margin-block-start: 6px;
+    min-inline-size: anchor-size(width);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background-color: var(--surface);
+    padding: 0.375rem;
+    box-shadow: var(--shadow-float);
+    color: var(--ink);
+  }
+
+  .dbi-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .dbi-select option:hover,
+  .dbi-select option:focus-visible {
+    background-color: var(--brand-soft);
+    color: var(--brand-text);
+  }
+
+  .dbi-select option:checked {
+    background-color: var(--brand-soft);
+    color: var(--brand-text);
+    font-weight: 700;
+  }
+
+  .dbi-select option::checkmark {
+    color: var(--brand);
+    font-weight: 700;
+  }
+}

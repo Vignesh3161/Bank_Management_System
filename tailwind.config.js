@@ -1,0 +1,51 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        canvas: 'var(--canvas)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        'surface-glass': 'var(--surface-glass)',
+        ink: 'var(--ink)',
+        'ink-2': 'var(--ink-2)',
+        muted: 'var(--muted)',
+        line: 'var(--line)',
+        brand: 'var(--brand)',
+        'brand-hover': 'var(--brand-hover)',
+        'brand-ink': 'var(--brand-ink)',
+        'brand-text': 'var(--brand-text)',
+        'brand-soft': 'var(--brand-soft)',
+        'accent-coral': 'var(--accent-coral)',
+        'accent-coral-soft': 'var(--accent-coral-soft)',
+        'accent-amber': 'var(--accent-amber)',
+        'accent-amber-soft': 'var(--accent-amber-soft)',
+        'accent-blue': 'var(--accent-blue)',
+        'accent-blue-soft': 'var(--accent-blue-soft)',
+        'accent-cyan': 'var(--accent-cyan)',
+        'accent-cyan-soft': 'var(--accent-cyan-soft)',
+        'accent-rose': 'var(--accent-rose)',
+        'accent-rose-soft': 'var(--accent-rose-soft)',
+        'accent-indigo': 'var(--accent-indigo)',
+        'accent-indigo-soft': 'var(--accent-indigo-soft)',
+      },
+      fontFamily: {
+        sans: ['DM Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'DM Sans', 'ui-sans-serif', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      borderRadius: {
+        xl: '0.875rem',
+        '2xl': '1.125rem',
+        '3xl': '1.5rem',
+      },
+      boxShadow: {
+        soft: 'var(--shadow-soft)',
+        card: 'var(--shadow-card)',
+        float: 'var(--shadow-float)',
+      },
+    },
+  },
+  plugins: [],
+}
